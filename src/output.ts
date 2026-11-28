@@ -113,24 +113,26 @@ export function printJobStatus(data: Record<string, unknown>, json: boolean): vo
     pending: COLORS.yellow,
     processing: COLORS.cyan,
     completed: COLORS.green,
+    completed_with_warning: COLORS.green,
+    paused: COLORS.yellow,
     failed: COLORS.red,
+    cancelled: COLORS.red,
   };
   const color = statusColors[status] || COLORS.white;
 
   console.log();
-  console.log(`  ${COLORS.bold}Job ${data.job_id}${COLORS.reset}`);
+  console.log(`  ${COLORS.bold}Job ${data.task_id}${COLORS.reset}`);
   console.log(`  ${COLORS.dim}Status:${COLORS.reset}    ${color}${status}${COLORS.reset}`);
   console.log(`  ${COLORS.dim}File:${COLORS.reset}      ${data.file_name}`);
-  console.log(`  ${COLORS.dim}Progress:${COLORS.reset}  ${data.progress_percent || 0}%`);
+  console.log(`  ${COLORS.dim}Progress:${COLORS.reset}  ${data.progress || 0}%`);
 
-  if (status === "completed") {
+  if (status === "completed" || status === "completed_with_warning") {
     console.log(`  ${COLORS.dim}Total:${COLORS.reset}     ${data.total_emails}`);
     console.log(`  ${COLORS.dim}Valid:${COLORS.reset}     ${data.valid_emails}`);
     console.log(`  ${COLORS.dim}Invalid:${COLORS.reset}   ${data.invalid_emails}`);
     console.log(`  ${COLORS.dim}Credits:${COLORS.reset}   ${data.credits_used}`);
-    console.log(`  ${COLORS.dim}Time:${COLORS.reset}      ${data.process_time_seconds}s`);
     console.log();
-    console.log(`  Download: ${COLORS.cyan}billionverify download ${data.job_id}${COLORS.reset}`);
+    console.log(`  Download: ${COLORS.cyan}billionverify download ${data.task_id}${COLORS.reset}`);
   }
   console.log();
 }

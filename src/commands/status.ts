@@ -2,6 +2,9 @@ import { apiRequest } from "../api.js";
 import { getApiKey } from "../config.js";
 import { printJobStatus } from "../output.js";
 
+// GET /v1/verify/file/{job_id}?timeout=N returns early on these statuses.
+const SETTLED = ["completed", "completed_with_warning", "failed", "cancelled", "paused"];
+
 interface Flags {
   apiKey?: string;
   json: boolean;
@@ -21,7 +24,7 @@ export async function statusCommand(args: string[], flags: Flags): Promise<void>
 
   try {
     if (flags.wait) {
-      // Poll until completion
+      // Long-poll until the job ends or pauses
       while (true) {
         const data = await apiRequest<Record<string, unknown>>(
           apiKey,
@@ -30,15 +33,15 @@ export async function statusCommand(args: string[], flags: Flags): Promise<void>
         );
         const status = data.status as string;
 
-        if (status === "completed" || status === "failed") {
+        if (SETTLED.includes(status)) {
           printJobStatus(data, flags.json);
-          if (status === "failed") process.exit(1);
+          if (status === "failed" || status === "cancelled") process.exit(1);
           return;
         }
 
         if (!flags.json) {
           process.stdout.write(
-            `\r  Processing... ${data.progress_percent || 0}%`
+            `\r  Processing... ${data.progress || 0}%`
           );
         }
         await new Promise((r) => setTimeout(r, pollInterval));

@@ -42,7 +42,7 @@ export function getApiKey(flags: { apiKey?: string }): string {
         "  billionverify config set api_key <key>\n" +
         "  export BILLIONVERIFY_API_KEY=<key>\n" +
         "  --api-key <key>\n\n" +
-        "Get your key at: https://billionverify.com/auth/sign-in?next=/home/api-keys"
+        "Get your key at: https://billionverify.com/auth/sign-in?next=/settings/api-keys"
     );
     process.exit(1);
   }

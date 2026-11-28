@@ -26,7 +26,7 @@ billionverify config set api_key YOUR_API_KEY
 export BILLIONVERIFY_API_KEY=YOUR_API_KEY
 ```
 
-Get your API key at: https://billionverify.com/auth/sign-in?next=/home/api-keys
+Get your API key at: https://billionverify.com/auth/sign-in?next=/settings/api-keys
 
 ## Usage
 
