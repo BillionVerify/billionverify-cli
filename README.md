@@ -4,6 +4,8 @@ BillionVerify CLI - Email verification from the command line.
 
 **Documentation:** https://billionverify.com/docs
 
+Need to check a list without writing code? The free [BillionVerify Email Checker](https://billionverify.com/email-checker) checks lists of up to 1,000 addresses: it tests format, domain mail records, disposable domains and role names. No sign-up or credit card needed.
+
 ## Installation
 
 ```bash
@@ -129,6 +131,11 @@ billionverify credits
 1. `--api-key` flag
 2. `BILLIONVERIFY_API_KEY` environment variable
 3. `~/.billionverify/config.json`
+
+## Related links
+
+- [BillionVerify Email Checker](https://billionverify.com/email-checker): free email checker to check if an email address is valid
+- [BillionVerify API documentation](https://billionverify.com/docs)
 
 ## License
 
