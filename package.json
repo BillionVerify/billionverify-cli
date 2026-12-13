@@ -1,6 +1,6 @@
 {
   "name": "billionverify",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "BillionVerify CLI - Email verification from the command line",
   "type": "module",
   "bin": {
